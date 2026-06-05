@@ -5,6 +5,7 @@ const gameOver = document.querySelector("#gameOver");
 const startButton = document.querySelector("#start");
 const practiceButton = document.querySelector("#practice");
 const retryButton = document.querySelector("#retry");
+const exitButton = document.querySelector("#exit");
 const scoreEl = document.querySelector("#score");
 const bestEl = document.querySelector("#best");
 const modeEl = document.querySelector("#mode");
@@ -48,6 +49,14 @@ const characters = {
     hair: "#4e7e49",
     shoe: "#29243b",
   },
+  chicken: {
+    shirt: "#ffffff",
+    pants: "#f0b342",
+    skin: "#f7f7ee",
+    hair: "#e73838",
+    shoe: "#d39122",
+    face: "chicken",
+  },
 };
 
 let selectedCharacter = "steve";
@@ -72,10 +81,14 @@ const player = {
 
 let obstacles = [];
 let particles = [];
+let audioContext;
+let bgmTimer;
+let bgmStep = 0;
 
 bestEl.textContent = best;
 
 function reset(isPractice = false) {
+  startBgm();
   practice = isPractice;
   running = true;
   lastTime = performance.now();
@@ -93,6 +106,70 @@ function reset(isPractice = false) {
   modeEl.textContent = isPractice ? "Practice" : "Run";
   menu.classList.add("hidden");
   gameOver.classList.add("hidden");
+}
+
+function showCharacterSelect() {
+  running = false;
+  stopBgm();
+  obstacles = [];
+  particles = [];
+  score = 0;
+  speed = 420;
+  player.x = 150;
+  player.y = groundY - player.h;
+  player.vy = 0;
+  player.grounded = true;
+  player.rotation = 0;
+  scoreEl.textContent = "0";
+  modeEl.textContent = "Run";
+  gameOver.classList.add("hidden");
+  menu.classList.remove("hidden");
+}
+
+function startBgm() {
+  const AudioCtor = window.AudioContext || window.webkitAudioContext;
+  if (!AudioCtor) return;
+  if (!audioContext) audioContext = new AudioCtor();
+  if (audioContext.state === "suspended") audioContext.resume();
+  if (bgmTimer) return;
+
+  bgmStep = 0;
+  playBgmNote();
+  bgmTimer = window.setInterval(playBgmNote, 185);
+}
+
+function stopBgm() {
+  if (!bgmTimer) return;
+  window.clearInterval(bgmTimer);
+  bgmTimer = undefined;
+}
+
+function playBgmNote() {
+  if (!audioContext || audioContext.state !== "running") return;
+  const melody = [392, 523, 587, 523, 392, 330, 392, 494, 392, 523, 659, 587, 523, 392, 330, 294];
+  const bass = [98, 98, 130, 130, 147, 147, 130, 130];
+  const now = audioContext.currentTime;
+  const note = melody[bgmStep % melody.length];
+
+  playTone(note, now, 0.105, "square", 0.035);
+  if (bgmStep % 2 === 0) {
+    playTone(bass[(bgmStep / 2) % bass.length], now, 0.15, "triangle", 0.026);
+  }
+  bgmStep += 1;
+}
+
+function playTone(frequency, start, duration, type, volume) {
+  const oscillator = audioContext.createOscillator();
+  const gain = audioContext.createGain();
+  oscillator.type = type;
+  oscillator.frequency.value = frequency;
+  gain.gain.setValueAtTime(0, start);
+  gain.gain.linearRampToValueAtTime(volume, start + 0.012);
+  gain.gain.exponentialRampToValueAtTime(0.0001, start + duration);
+  oscillator.connect(gain);
+  gain.connect(audioContext.destination);
+  oscillator.start(start);
+  oscillator.stop(start + duration + 0.02);
 }
 
 function jump() {
@@ -153,6 +230,7 @@ function endRun() {
   }
 
   running = false;
+  stopBgm();
   best = Math.max(best, Math.floor(score));
   localStorage.setItem(bestKey, String(best));
   bestEl.textContent = best;
@@ -252,6 +330,12 @@ function drawPlayer() {
   ctx.rotate(player.rotation);
   ctx.translate(-player.w / 2, -player.h / 2);
 
+  if (c.face === "chicken") {
+    drawChicken(c);
+    ctx.restore();
+    return;
+  }
+
   ctx.fillStyle = c.pants;
   ctx.fillRect(7, 38, 13, 17);
   ctx.fillRect(26, 38, 13, 17);
@@ -288,6 +372,26 @@ function drawPlayer() {
   }
 
   ctx.restore();
+}
+
+function drawChicken(c) {
+  ctx.fillStyle = c.pants;
+  ctx.fillRect(10, 50, 7, 8);
+  ctx.fillRect(29, 50, 7, 8);
+
+  ctx.fillStyle = c.shirt;
+  ctx.fillRect(5, 25, 36, 25);
+  ctx.fillStyle = c.skin;
+  ctx.fillRect(9, 9, 28, 24);
+
+  ctx.fillStyle = c.hair;
+  ctx.fillRect(17, 2, 12, 9);
+  ctx.fillStyle = "#ef9d2d";
+  ctx.fillRect(18, 24, 10, 7);
+
+  ctx.fillStyle = "#162322";
+  ctx.fillRect(14, 17, 5, 5);
+  ctx.fillRect(28, 17, 5, 5);
 }
 
 function drawObstacle(obstacle) {
@@ -342,6 +446,7 @@ characterButtons.forEach((button) => {
 startButton.addEventListener("click", () => reset(false));
 practiceButton.addEventListener("click", () => reset(true));
 retryButton.addEventListener("click", () => reset(practice));
+exitButton.addEventListener("click", showCharacterSelect);
 window.addEventListener("keydown", (event) => {
   if (event.code === "Space" || event.code === "ArrowUp") {
     event.preventDefault();

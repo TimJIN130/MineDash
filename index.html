@@ -47,6 +47,10 @@
               <span class="skin zombie"></span>
               <span>Zombie</span>
             </button>
+            <button class="character" type="button" data-character="chicken" aria-pressed="false">
+              <span class="skin chicken"></span>
+              <span>Chicken</span>
+            </button>
           </div>
 
           <div class="actions">
@@ -57,7 +61,10 @@
 
         <div class="game-over hidden" id="gameOver">
           <p id="result">Nice run!</p>
-          <button class="primary" id="retry" type="button">Try Again</button>
+          <div class="actions">
+            <button class="primary" id="retry" type="button">Try Again</button>
+            <button class="secondary" id="exit" type="button">Characters</button>
+          </div>
         </div>
       </section>
 

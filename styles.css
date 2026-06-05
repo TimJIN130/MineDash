@@ -121,8 +121,8 @@ h1 {
 .selector {
   display: grid;
   gap: 10px;
-  grid-template-columns: repeat(4, minmax(92px, 1fr));
-  max-width: 620px;
+  grid-template-columns: repeat(5, minmax(92px, 1fr));
+  max-width: 760px;
   width: 100%;
 }
 
@@ -187,6 +187,28 @@ h1 {
 .zombie {
   background:
     linear-gradient(#71a76b 0 52%, #2d8ecf 52% 78%, #514a77 78% 100%);
+}
+
+.chicken {
+  background:
+    linear-gradient(#e73838 0 9%, #f7f7ee 9% 56%, #ffffff 56% 74%, #f0b342 74% 100%);
+}
+
+.chicken::before {
+  background: #162322;
+  box-shadow: 19px 0 #162322, 8px 10px #ef9d2d, 12px 10px #ef9d2d;
+  height: 5px;
+  left: 8px;
+  top: 17px;
+  width: 5px;
+}
+
+.chicken::after {
+  background: #f4c04d;
+  height: 8px;
+  left: 12px;
+  top: 43px;
+  width: 18px;
 }
 
 .actions {
@@ -270,6 +292,22 @@ kbd {
     grid-template-columns: 1fr;
   }
 
+  .stage-wrap {
+    min-height: 560px;
+  }
+
+  canvas {
+    height: 100%;
+    min-height: 560px;
+  }
+
+  .overlay {
+    gap: 16px;
+    justify-content: start;
+    overflow-y: auto;
+    padding-block: 20px;
+  }
+
   .hud-panel {
     grid-template-columns: repeat(3, 1fr);
   }
@@ -280,6 +318,7 @@ kbd {
 
   .selector {
     grid-template-columns: repeat(2, minmax(104px, 1fr));
+    max-width: 440px;
   }
 }
 
