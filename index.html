@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="MineDash is a family-friendly browser rhythm runner inspired by cube jumping games."
+    />
+    <title>MineDash</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Inter:wght@500;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <section class="stage-wrap" aria-label="MineDash game">
+        <canvas id="game" width="960" height="540"></canvas>
+
+        <div class="overlay" id="menu">
+          <div class="brand">
+            <span class="logo-mark" aria-hidden="true"></span>
+            <div>
+              <p class="eyebrow">Family Fun Runner</p>
+              <h1>MineDash</h1>
+            </div>
+          </div>
+
+          <div class="selector" aria-label="Character select">
+            <button class="character selected" type="button" data-character="steve" aria-pressed="true">
+              <span class="skin steve"></span>
+              <span>Steve</span>
+            </button>
+            <button class="character" type="button" data-character="alex" aria-pressed="false">
+              <span class="skin alex"></span>
+              <span>Alex</span>
+            </button>
+            <button class="character" type="button" data-character="creeper" aria-pressed="false">
+              <span class="skin creeper"></span>
+              <span>Creeper</span>
+            </button>
+            <button class="character" type="button" data-character="zombie" aria-pressed="false">
+              <span class="skin zombie"></span>
+              <span>Zombie</span>
+            </button>
+          </div>
+
+          <div class="actions">
+            <button class="primary" id="start" type="button">Start Run</button>
+            <button class="secondary" id="practice" type="button">Practice</button>
+          </div>
+        </div>
+
+        <div class="game-over hidden" id="gameOver">
+          <p id="result">Nice run!</p>
+          <button class="primary" id="retry" type="button">Try Again</button>
+        </div>
+      </section>
+
+      <aside class="hud-panel" aria-label="Game status">
+        <div>
+          <p class="label">Score</p>
+          <strong id="score">0</strong>
+        </div>
+        <div>
+          <p class="label">Best</p>
+          <strong id="best">0</strong>
+        </div>
+        <div>
+          <p class="label">Mode</p>
+          <strong id="mode">Run</strong>
+        </div>
+        <div class="controls">
+          <kbd>Space</kbd>
+          <span>or tap to jump</span>
+        </div>
+      </aside>
+    </main>
+
+    <script src="./game.js"></script>
+  </body>
+</html>
